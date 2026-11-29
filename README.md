@@ -16,6 +16,16 @@ In **Online**, one player chooses **Host Lobby** and the other joins at `127.0.0
 
 *Both players have confirmed their opening cards. Each window shows the table from its player's side.*
 
+## Taking the guest seat on one computer
+
+![The V3 Join Lobby dialog with loopback address and the example nickname Fern filled in](docs/screenshots/joining-as-fern.png)
+
+*The guest's window before connecting. The host's view above shows the later state after a guest has joined.*
+
+Open the host in one copy and leave it in the lobby. In the second copy, enter `127.0.0.1` and a nickname such as Fern, then choose **Join Lobby**. The address refers to the same computer as the guest window. With no host listening, the guest sees a connection message and can correct the entry. A successful connection gives the host the second seat and enables **Start Game**. The guest waits for that start signal rather than dealing a separate hand.
+
+Once both windows show cards, compare the row closest to each player. Fern can inspect Fern's six opening cards. The host can see which cards Fern eventually sets aside face up, but the remainder of Fern's hand is shown as concealed cards. Confirm on both screens, watch whose turn the table indicates, and make a play in the active window. Matching faces in the pile and the change in the opposing hand count are visible checks that both windows are following one deal. [Guest lobby, paired game connections and table updates](main.py)
+
 ## What each player sees
 
 The host shuffles one 52-card deck and deals both seats. Each gets three face-down cards and six cards from which to choose their face-up row. After that first deal, both windows show the same 34-card draw deck. During the selection phase, changing which three cards are highlighted changes only the pending choice. Once each side has confirmed, the pile starts empty and Player 2's hand is disabled while Player 1 takes the opening turn.
